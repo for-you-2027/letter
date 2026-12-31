@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little letter for you</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--wine:#50170f;--cream:#eee6d4;--paper:#fffdf8;--ink:#5b2118}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+main{width:min(100%,520px);text-align:center}
+.kicker{font:italic 20px 'Cormorant Garamond',serif;letter-spacing:1.2px;margin:0 0 22px;color:#e7d9c4}
+.scene{height:390px;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.envelope{position:relative;width:min(88vw,360px);height:245px;background:#e8dfcc;border-radius:3px;box-shadow:0 20px 45px #26090355;cursor:pointer;transform-style:preserve-3d}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#f4ecd9,#d8cbb3);clip-path:polygon(0 0,50% 55%,100% 0);z-index:4;transform-origin:top;transition:transform .8s ease}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#d9cbb2,#f1e8d5);clip-path:polygon(0 0,50% 58%,0 100%);z-index:3}
+.front{position:absolute;inset:0;background:#e9dfcc;clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:5}
+.front-right{position:absolute;inset:0;background:linear-gradient(145deg,#e9dfcc,#d7c9b1);clip-path:polygon(100% 0,50% 58%,100% 100%);z-index:3}
+.letter{position:absolute;left:7%;width:86%;height:85%;top:7%;background:var(--paper);color:var(--ink);padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;transition:transform 1s ease,top 1s ease;box-shadow:0 4px 12px #2d110d20}
+.letter h1{font:italic 34px 'Cormorant Garamond',serif;direction:ltr;margin:0 0 10px;letter-spacing:1px}
+.letter p{font:18px 'Amiri',serif;margin:0;line-height:1.6}
+.seal{position:absolute;z-index:6;left:50%;top:56%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#76271c;color:#f2dfc5;display:grid;place-items:center;font:22px serif;box-shadow:0 2px 5px #32100b40;transition:opacity .4s}
+.envelope.open:before{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{top:-28%;transform:translateY(-8px);z-index:7;height:115%;transition-delay:.25s}
+.envelope.open .seal{opacity:0}
+.caption{font:22px 'Cormorant Garamond',serif;letter-spacing:1px;margin:12px 0 10px;direction:ltr}
+.arrow{border:0;background:none;color:#eadbc5;font-size:40px;cursor:pointer;line-height:1;padding:8px 18px;transition:transform .2s}
+.arrow:hover{transform:translateY(5px)}
+.hint{font:15px 'Amiri',serif;color:#cdb8a3;margin:12px 0 0}
+.message{display:none;background:var(--paper);color:var(--ink);border-radius:3px;padding:28px 24px;margin:18px auto 0;box-shadow:0 18px 40px #26090340;animation:rise .8s ease}
+.message h2{font:italic 28px 'Cormorant Garamond',serif;direction:ltr;margin:0 0 14px}
+.message p{font:21px 'Amiri',serif;line-height:1.9;margin:0}
+.message .sign{font:italic 19px 'Cormorant Garamond',serif;direction:ltr;margin-top:18px}
+body.revealed .scene,body.revealed .caption,body.revealed .arrow,body.revealed .hint{display:none}
+body.revealed .message{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:700px){.scene{height:320px}.envelope{height:215px}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">a little something, just for you</p>
+<div class="scene">
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح الظرف">
+    <div class="letter"><h1>where love</h1><p>becomes a keepsake</p></div>
+    <div class="front-right"></div><div class="front"></div>
+    <div class="seal">♡</div>
+  </div>
+</div>
+<div class="caption">A LITTLE LETTER FOR YOU</div>
+<button class="arrow" id="open" aria-label="افتح الرسالة">⌄</button>
+<p class="hint">اضغط على الظرف وافتح رسالتك 🤍</p>
+<section class="message" id="message">
+  <h2>Thank you for being here</h2>
+  <p>
+    شكرًا على وجودك معايا السنة دي،<br>
+    وعلى وجودك في كل السنين اللي فاتت.<br>
+    يمكن مش بقولها كتير، بس وجودك من الحاجات<br>
+    اللي بتهوّن عليّا وبتخلّي الأيام ألطف.<br>
+    ممتنة لكل لحظة حلوة كنا فيها مع بعض،<br>
+    ولكل مرة كنت فيها موجود.<br>
+    أتمنى السنة الجديدة تكون حنينة عليك،<br>
+    وتكون مليانة حاجات تفرّح قلبك.<br>
+    بتمنى إنك تحقق كل اللي نفسك فيه،<br>
+    وربنا يقف جنبك في كل خطوة في حياتك. 🤍
+  </p>
+  <div class="sign">with gratitude, always</div>
+</section>
+</main>
+<script>
+const env=document.getElementById('envelope');
+function reveal(){env.classList.add('open');setTimeout(()=>document.body.classList.add('revealed'),650)}
+document.getElementById('open').addEventListener('click',reveal);
+env.addEventListener('click',reveal);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
+</script>
+</body>
+</html>
